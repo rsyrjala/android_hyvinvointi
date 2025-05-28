@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/menuFragment">
+
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="com.example.hyvinvointi.MenuFragment"
+        android:label="Valikko" >
+        <action
+            android:id="@+id/action_menu_to_sleep"
+            app:destination="@id/sleepFragment" />
+        <action
+            android:id="@+id/action_menu_to_exercise"
+            app:destination="@id/exerciseFragment" />
+        <action
+            android:id="@+id/action_menu_to_entries"
+            app:destination="@id/entryListFragment" />
+    </fragment>
+
+    <!-- Placeholderit muille näkymille -->
+    <fragment
+        android:id="@+id/sleepFragment"
+        android:name="com.example.hyvinvointi.EntryFragment"
+        android:label="Unikirjaus" />
+
+    <fragment
+        android:id="@+id/exerciseFragment"
+        android:name="com.aop.recipebook.ExerciseFragment"
+        android:label="Liikuntamerkintä" />
+
+    <fragment
+        android:id="@+id/entryListFragment"
+        android:name="com.aop.recipebook.EntryListFragment"
+        android:label="Päiväkirjamerkinnät" />
+</navigation>
+

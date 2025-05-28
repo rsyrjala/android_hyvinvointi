@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/editTextSleepHours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Unen määrä (tunteina)"
+            android:inputType="numberDecimal" />
+
+        <NumberPicker
+            android:id="@+id/moodPicker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <EditText
+            android:id="@+id/editTextNote"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:hint="Päiväkirjamerkintä"
+            android:inputType="textMultiLine"
+            android:gravity="top"
+            android:layout_marginTop="16dp" />
+
+        <Button
+            android:id="@+id/buttonSaveSleep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tallenna"
+            android:layout_marginTop="24dp" />
+    </LinearLayout>
+</ScrollView>
