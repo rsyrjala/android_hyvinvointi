@@ -21,12 +21,12 @@
     <!-- Placeholderit muille näkymille -->
     <fragment
         android:id="@+id/sleepFragment"
-        android:name="com.example.hyvinvointi.EntryFragment"
+        android:name="com.example.hyvinvointi.SleepFragment"
         android:label="Unikirjaus" />
 
     <fragment
         android:id="@+id/exerciseFragment"
-        android:name="com.aop.recipebook.ExerciseFragment"
+        android:name="com.example.hyvinvointi.ExerciseFragment"
         android:label="Liikuntamerkintä" />
 
     <fragment

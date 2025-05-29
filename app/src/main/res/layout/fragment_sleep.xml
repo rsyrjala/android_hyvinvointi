@@ -1,41 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
     <LinearLayout
+        android:orientation="vertical"
+        android:padding="24dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
+
+        <!-- Otsikko -->
+        <TextView
+            android:id="@+id/textViewSleepTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Unikirjaus"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Valitse päivä -->
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Valitse päivä"
+            android:textSize="16sp"
+            android:padding="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:textColor="@color/black"/>
+
+
+        <!-- Unen määrä -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Unen määrä (tunnit):"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/editTextSleepHours"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Unen määrä (tunteina)"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:hint="Esim. 7.5" />
 
-        <NumberPicker
-            android:id="@+id/moodPicker"
-            android:layout_width="match_parent"
+        <!-- Fiilis -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:text="Kuinka levänneeltä tunsit itsesi?"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp" />
 
-        <EditText
-            android:id="@+id/editTextNote"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:hint="Päiväkirjamerkintä"
-            android:inputType="textMultiLine"
-            android:gravity="top"
-            android:layout_marginTop="16dp" />
+        <RatingBar
+            android:id="@+id/ratingBarSleep"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:stepSize="1.0"
+            android:layout_gravity="center_horizontal" />
 
+        <!-- Tallenna-nappi -->
         <Button
             android:id="@+id/buttonSaveSleep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tallenna"
-            android:layout_marginTop="24dp" />
+            android:layout_marginTop="32dp" />
+
+        <!-- Peruuta-nappi -->
+        <Button
+            android:id="@+id/buttonCancelSleep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Peruuta"
+            android:layout_marginTop="12dp" />
+
     </LinearLayout>
 </ScrollView>
+
