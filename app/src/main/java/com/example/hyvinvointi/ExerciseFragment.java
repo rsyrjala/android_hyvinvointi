@@ -23,6 +23,7 @@ public class ExerciseFragment extends Fragment {
     private TextView tvDate;
     private EditText etExerciseType, etDuration;
     private RatingBar rbFeeling;
+    private Button buttonSaveExercise;
     private Button buttonCancelExercise;
     private Calendar selectedDate;
 
@@ -63,6 +64,37 @@ public class ExerciseFragment extends Fragment {
                     }, year, month, day);
 
             datePickerDialog.show();
+        });
+
+        buttonSaveExercise = view.findViewById(R.id.buttonSaveExercise);
+
+        buttonSaveExercise.setOnClickListener(v -> {
+            String type = etExerciseType.getText().toString();
+            String durationStr = etDuration.getText().toString();
+            float feeling = rbFeeling.getRating();
+
+            if (type.isEmpty() || durationStr.isEmpty()) {
+                // Näytä virheilmoitus
+                return;
+            }
+
+            double duration = Double.parseDouble(durationStr);
+            long date = selectedDate.getTimeInMillis();
+
+            ExerciseEntry entry = new ExerciseEntry();
+            entry.setType(type);
+            entry.setDuration(duration);
+            entry.setFeeling(feeling);
+            entry.setDate(date);
+
+
+            new Thread(() -> {
+                AppDatabase db = AppDatabase.getDatabase(requireContext());
+                db.exerciseDao().insert(entry);
+            }).start();
+
+
+            Navigation.findNavController(v).navigate(R.id.menuFragment);
         });
 
         buttonCancelExercise.setOnClickListener(v -> {

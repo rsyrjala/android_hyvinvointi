@@ -40,7 +40,7 @@ public class EntryFragment extends Fragment {
         // Room DB
         db = Room.databaseBuilder(requireContext(),
                 AppDatabase.class, "hyvinvointi-db").allowMainThreadQueries().build();
-        dao = db.wellbeingEntryDao();
+        // dao = db.wellbeingEntryDao();
 
         saveButton.setOnClickListener(v -> saveEntry());
 

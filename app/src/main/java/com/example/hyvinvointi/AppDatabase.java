@@ -1,11 +1,36 @@
 package com.example.hyvinvointi;
 
 import androidx.room.Database;
+import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import android.content.Context;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-
-@Database(entities = {WellbeingEntry.class}, version = 1)
+@Database(entities = {ExerciseEntry.class}, version = 1)
 public abstract class AppDatabase extends RoomDatabase {
-    public abstract WellbeingEntryDAO wellbeingEntryDao();
+
+    private static volatile AppDatabase INSTANCE;
+
+    public abstract  ExerciseEntryDAO exerciseDao();
+
+    private static final int NUMBER_OF_THREADS = 4;
+    static final ExecutorService databaseWriteExecutor =
+            Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+
+    public static AppDatabase getDatabase(final Context context) {
+        if (INSTANCE == null) {
+            synchronized (AppDatabase.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                                    AppDatabase.class, "hyvinvointi_database")
+                            .fallbackToDestructiveMigration()
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
 }
+
