@@ -8,12 +8,13 @@ import android.content.Context;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {ExerciseEntry.class}, version = 1)
+@Database(entities = {ExerciseEntry.class, SleepEntry.class}, version = 2)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static volatile AppDatabase INSTANCE;
 
     public abstract  ExerciseEntryDAO exerciseDao();
+    public abstract SleepEntryDAO sleepEntryDao();
 
     private static final int NUMBER_OF_THREADS = 4;
     static final ExecutorService databaseWriteExecutor =

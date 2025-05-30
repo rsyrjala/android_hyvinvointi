@@ -9,7 +9,7 @@
         android:id="@+id/tvWeekTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tämän viikon liikuntamerkinnät"
+        android:text="@string/label_week_entries"
         android:textStyle="bold"
         android:textSize="18sp"
         android:paddingBottom="8dp" />
@@ -24,11 +24,24 @@
         android:id="@+id/tvTotalDuration"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Yhteensä: 0 tuntia" />
+        android:text="@string/label_total_duration" />
 
     <TextView
         android:id="@+id/tvAverageFeeling"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Keskimääräinen fiilis: -" />
+        android:text="@string/label_average_feeling" />
+
+    <TextView
+        android:id="@+id/tvAverageSleepDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_avg_sleep_duration" />
+
+    <TextView
+        android:id="@+id/tvAverageSleepQuality"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_avg_sleep_quality" />
+
 </LinearLayout>

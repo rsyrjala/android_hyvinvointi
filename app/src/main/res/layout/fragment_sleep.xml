@@ -14,7 +14,7 @@
             android:id="@+id/textViewSleepTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Unikirjaus"
+            android:text="@string/title_sleep_entry"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_gravity="center_horizontal"
@@ -25,7 +25,7 @@
             android:id="@+id/tvDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Valitse päivä"
+            android:text="@string/label_select_day"
             android:textSize="16sp"
             android:padding="8dp"
             android:background="?attr/selectableItemBackground"
@@ -38,7 +38,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Unen määrä (tunnit):"
+            android:text="@string/label_sleep_amount"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp" />
 
@@ -47,13 +47,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="numberDecimal"
-            android:hint="Esim. 7.5" />
+            android:hint="@string/hint_sleep_hours" />
 
         <!-- Fiilis -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Kuinka levänneeltä tunsit itsesi?"
+            android:text="@string/label_sleep_quality"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp" />
 
@@ -70,7 +70,7 @@
             android:id="@+id/buttonSaveSleep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tallenna"
+            android:text="@string/button_save"
             android:layout_marginTop="32dp" />
 
         <!-- Peruuta-nappi -->
@@ -78,7 +78,7 @@
             android:id="@+id/buttonCancelSleep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Peruuta"
+            android:text="@string/button_cancel"
             android:layout_marginTop="12dp" />
 
     </LinearLayout>

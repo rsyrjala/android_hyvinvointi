@@ -1,0 +1,23 @@
+package com.example.hyvinvointi;
+
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+
+import java.util.List;
+
+public class SleepViewModel extends AndroidViewModel {
+    private SleepRepository repository;
+
+    public SleepViewModel(@NonNull Application application) {
+        super(application);
+        repository = new SleepRepository(application);
+    }
+
+    public LiveData<List<SleepEntry>> getEntriesBetween(long start, long end) {
+        return repository.getEntriesBetween(start, end);
+    }
+}
+

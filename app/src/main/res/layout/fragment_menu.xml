@@ -10,19 +10,19 @@
         android:id="@+id/btnSleep"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Lisää unen määrä" />
+        android:text="@string/btn_sleep" />
 
     <Button
         android:id="@+id/btnExercise"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Lisää liikuntamerkintä" />
+        android:text="@string/btn_exercise" />
 
     <Button
         android:id="@+id/btnViewEntries"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Tarkastele päiviä" />
+        android:text="@string/btn_view_entries" />
 </LinearLayout>

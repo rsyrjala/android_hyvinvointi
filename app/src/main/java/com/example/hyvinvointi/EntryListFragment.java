@@ -21,7 +21,7 @@ public class EntryListFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private ExerciseAdapter adapter;
-    private TextView tvTotalDuration, tvAverageFeeling;
+    private TextView tvTotalDuration, tvAverageFeeling, tvAverageSleepDuration, tvAverageSleepQuality;
     private ExerciseViewModel viewModel;
 
     public EntryListFragment() {}
@@ -37,12 +37,18 @@ public class EntryListFragment extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerEntries);
         tvTotalDuration = view.findViewById(R.id.tvTotalDuration);
         tvAverageFeeling = view.findViewById(R.id.tvAverageFeeling);
+        tvAverageSleepDuration = view.findViewById(R.id.tvAverageSleepDuration);
+        tvAverageSleepQuality = view.findViewById(R.id.tvAverageSleepQuality);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new ExerciseAdapter();
         recyclerView.setAdapter(adapter);
 
         viewModel = new ViewModelProvider(this).get(ExerciseViewModel.class);
+        SleepViewModel sleepViewModel = new ViewModelProvider(this,
+                ViewModelProvider.AndroidViewModelFactory.getInstance(requireActivity().getApplication()))
+                .get(SleepViewModel.class);
+
 
         long startOfWeek = getStartOfWeekMillis();
         long endOfWeek = getEndOfWeekMillis();
@@ -60,13 +66,35 @@ public class EntryListFragment extends Fragment {
                     totalFeeling += entry.getFeeling();
                 }
 
-                tvTotalDuration.setText("Yhteensä: " + totalHours + " tuntia");
+                tvTotalDuration.setText(getString(R.string.updated_label_total_duration, totalHours));
+
                 if (!entries.isEmpty()) {
                     double avgFeeling = totalFeeling / entries.size();
-                    tvAverageFeeling.setText("Keskimääräinen fiilis: " + String.format("%.1f", avgFeeling));
+                    tvAverageFeeling.setText(getString(R.string.updated_label_average_feeling, avgFeeling));
                 } else {
-                    tvAverageFeeling.setText("Keskimääräinen fiilis: -");
+                    tvAverageFeeling.setText(getString(R.string.updated_label_average_feeling));
                 }
+            }
+        });
+
+        sleepViewModel.getEntriesBetween(startOfWeek, endOfWeek).observe(getViewLifecycleOwner(), sleepEntries -> {
+            double totalSleep = 0;
+            double totalQuality = 0;
+
+            for (SleepEntry entry : sleepEntries) {
+                totalSleep += entry.getSleepDuration();
+                totalQuality += entry.getSleepQuality();
+            }
+
+            if (!sleepEntries.isEmpty()) {
+                double avgSleep = totalSleep / sleepEntries.size();
+                double avgQuality = totalQuality / sleepEntries.size();
+
+                tvAverageSleepDuration.setText(getString(R.string.label_average_sleep, avgSleep));
+                tvAverageSleepQuality.setText(getString(R.string.label_average_quality, avgQuality));
+            } else {
+                tvAverageSleepDuration.setText(getString(R.string.label_average_sleep));
+                tvAverageSleepQuality.setText(getString(R.string.label_average_quality));
             }
         });
     }

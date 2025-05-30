@@ -14,18 +14,28 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.EditText;
+import android.widget.RatingBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class SleepFragment extends Fragment {
 
     private TextView tvDate;
     private Calendar selectedDate;
-    private Button buttonCancelSleep;
+    private EditText editTextSleepHours;
+    private RatingBar ratingBarSleep;
+
+    private Button buttonCancelSleep, buttonSaveSleep;
 
     public SleepFragment() {
-        // Required empty public constructor
+
     }
 
     @Override
@@ -41,7 +51,11 @@ public class SleepFragment extends Fragment {
 
         tvDate = view.findViewById(R.id.tvDate);
         buttonCancelSleep = view.findViewById(R.id.buttonCancelSleep);
+        buttonSaveSleep = view.findViewById(R.id.buttonSaveSleep);
         selectedDate = Calendar.getInstance();
+        editTextSleepHours = view.findViewById(R.id.editTextSleepHours);
+        ratingBarSleep = view.findViewById(R.id.ratingBarSleep);
+
 
         updateDateText();
 
@@ -67,7 +81,40 @@ public class SleepFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.menuFragment);
         });
 
-        // TODO: Lisää tähän uni- ja fiilis-kenttien käsittely ja tallennus
+        buttonSaveSleep.setOnClickListener(v -> {
+            String durationStr = editTextSleepHours.getText().toString();
+            float quality = ratingBarSleep.getRating();
+            String dateStr = tvDate.getText().toString();
+
+            if (durationStr.isEmpty()) {
+                Toast.makeText(getContext(), "Syötä unen kesto", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            float duration;
+            try {
+                duration = Float.parseFloat(durationStr);
+            } catch (NumberFormatException e) {
+                Toast.makeText(getContext(), "Virheellinen unen kesto", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            long dateMillis = convertDateStringToMillis(dateStr);
+
+            SleepEntry entry = new SleepEntry();
+            entry.setSleepDuration(duration);
+            entry.setSleepQuality(quality);
+            entry.setDate(dateMillis);
+
+            new Thread(() -> {
+                AppDatabase db = AppDatabase.getDatabase(requireContext());
+                db.sleepEntryDao().insert(entry);
+            }).start();
+
+            Toast.makeText(getContext(), "Unimerkintä tallennettu", Toast.LENGTH_SHORT).show();
+            Navigation.findNavController(v).navigate(R.id.menuFragment);
+        });
+
     }
 
     private void updateDateText() {
@@ -77,4 +124,15 @@ public class SleepFragment extends Fragment {
         String dateStr = String.format("%02d.%02d.%d", day, month, year);
         tvDate.setText(dateStr);
     }
+    private long convertDateStringToMillis(String dateStr) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+            Date date = sdf.parse(dateStr);
+            return date != null ? date.getTime() : 0;
+        } catch (ParseException e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
 }
+

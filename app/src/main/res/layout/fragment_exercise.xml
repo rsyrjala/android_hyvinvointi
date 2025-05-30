@@ -12,13 +12,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Valitse päivä:" />
+            android:text="@string/label_select_day" />
 
         <TextView
             android:id="@+id/tvDateExercise"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Valitse päivä"
+            android:text="@string/label_select_day"
             android:padding="8dp"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
@@ -29,20 +29,20 @@
             android:id="@+id/editExerciseType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Laji (esim. juoksu)" />
+            android:hint="@string/hint_exercise_type" />
 
         <EditText
             android:id="@+id/editExerciseDuration"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Kesto tunneissa"
+            android:hint="@string/hint_exercise_duration"
             android:inputType="numberDecimal" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Kuinka hyvä olo treenistä jäi?" />
+            android:text="@string/label_feeling_after_exercise" />
 
         <RatingBar
             android:id="@+id/ratingExerciseFeeling"
@@ -55,14 +55,14 @@
             android:id="@+id/buttonSaveExercise"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tallenna"
+            android:text="@string/button_save"
             android:layout_marginTop="24dp" />
 
         <Button
             android:id="@+id/buttonCancelExercise"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Peruuta"
+            android:text="@string/button_cancel"
             android:layout_marginTop="8dp" />
     </LinearLayout>
 </ScrollView>

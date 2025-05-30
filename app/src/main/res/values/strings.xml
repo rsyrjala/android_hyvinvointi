@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">Hyvinvointi</string>
+
+    <string name="btn_sleep">Lisää unen määrä</string>
+    <string name="btn_exercise">Lisää liikuntamerkintä</string>
+    <string name="btn_view_entries">Tarkastele tietoja</string>
+
+    <string name="label_week_entries">Tämän viikon liikuntamerkinnät</string>
+    <string name="label_total_duration">Liikuttu yhteensä: 0h</string>
+
+    <!-- Oletusarvot kun ei ole dataa -->
+    <string name="updated_label_total_duration">Liikuttu yhteensä: %.1f h</string>
+    <string name="updated_label_average_feeling">Keskimääräinen fiilis: %.1f</string>
+
+    <string name="label_average_sleep">Unikeskiarvo: %.1f h</string>
+    <string name="label_average_quality">Unen laadun keskiarvo: %.1f</string>
+
+    <!-- Lomakekentät -->
+    <string name="label_select_day">Valitse päivä:</string>
+    <string name="hint_exercise_type">Laji (esim. juoksu)</string>
+    <string name="hint_exercise_duration">Kesto tunneissa</string>
+    <string name="label_feeling_after_exercise">Kuinka hyvä olo treenistä jäi?</string>
+    <string name="button_save">Tallenna</string>
+    <string name="button_cancel">Peruuta</string>
+
+    <string name="title_sleep_entry">Unikirjaus</string>
+    <string name="label_sleep_amount">Unen määrä (tunnit):</string>
+    <string name="hint_sleep_hours">Esim. 7.5</string>
+    <string name="label_sleep_quality">Kuinka levänneeltä tunsit itsesi?</string>
+
+    <!-- Formatoitavat arvot -->
+    <string name="label_average_feeling">Keskimääräinen fiilis: -</string>
+    <string name="label_avg_sleep_duration">Unikeskiarvo: -</string>
+    <string name="label_avg_sleep_quality">Unen laadun keskiarvo: -</string>
 </resources>

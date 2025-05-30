@@ -1,6 +1,5 @@
 package com.example.hyvinvointi;
 
-package com.example.hyvinvointi;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;

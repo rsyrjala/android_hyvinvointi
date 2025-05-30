@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Health</string>
+    <string name="btn_sleep">Enter sleep</string>
+    <string name="btn_exercise">Enter exercise</string>
+    <string name="btn_view_entries">View data</string>
+    <string name="label_week_entries">This weeks exercises</string>
+    <string name="label_total_duration">Total exercise: 0h</string>
+    <string name="label_average_feeling">Average feeling: -</string>
+    <string name="label_avg_sleep_duration">Sleep average: -</string>
+    <string name="label_avg_sleep_quality">Sleep quality average: -</string>
+    <string name="label_select_day">Pick a date:</string>
+    <string name="hint_exercise_type">Exercise (ex. running)</string>
+    <string name="hint_exercise_duration">Duration in hours</string>
+    <string name="label_feeling_after_exercise">How good did you feel?</string>
+    <string name="button_save">Save</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="title_sleep_entry">Sleep entry</string>
+    <string name="label_sleep_amount">Amount of sleep (hours):</string>
+    <string name="hint_sleep_hours">For example 7.5</string>
+    <string name="label_sleep_quality">How rested did you feel?</string>
+    <string name="label_average_sleep">Sleep average: %.1f h</string>
+    <string name="label_average_quality">Sleep quality average: %.1f</string>
+    <string name="updated_label_total_duration">Total exercise: %.1f h</string>
+    <string name="updated_label_average_feeling">Average feeling: %.1f</string>
+</resources>
