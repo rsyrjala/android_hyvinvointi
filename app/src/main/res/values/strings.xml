@@ -32,4 +32,8 @@
     <string name="label_average_feeling">Keskimääräinen fiilis: -</string>
     <string name="label_avg_sleep_duration">Unikeskiarvo: -</string>
     <string name="label_avg_sleep_quality">Unen laadun keskiarvo: -</string>
+
+    <string name="label_type">Laji:</string>
+    <string name="label_duration">Kesto:</string>
+
 </resources>

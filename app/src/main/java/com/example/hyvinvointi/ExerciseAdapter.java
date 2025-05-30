@@ -1,5 +1,6 @@
 package com.example.hyvinvointi;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -73,8 +74,9 @@ public class ExerciseAdapter extends ListAdapter<ExerciseEntry, ExerciseAdapter.
     public void onBindViewHolder(@NonNull ExerciseViewHolder holder, int position) {
         ExerciseEntry entry = getItem(position);
         holder.tvDate.setText(formatDate(entry.getDate()));
-        holder.tvType.setText("Laji: " + entry.getType());
-        holder.tvDuration.setText("Kesto: " + entry.getDuration() + " h");
+        Context context = holder.itemView.getContext();
+        holder.tvType.setText(context.getString(R.string.label_type) + " " + entry.getType());
+        holder.tvDuration.setText(context.getString(R.string.label_duration) + " " + entry.getDuration() + " h");
         holder.ratingBar.setRating(entry.getFeeling());
     }
 

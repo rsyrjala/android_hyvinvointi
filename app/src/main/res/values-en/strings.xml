@@ -23,4 +23,8 @@
     <string name="label_average_quality">Sleep quality average: %.1f</string>
     <string name="updated_label_total_duration">Total exercise: %.1f h</string>
     <string name="updated_label_average_feeling">Average feeling: %.1f</string>
+
+    <string name="label_type">Type:</string>
+    <string name="label_duration">Duration:</string>
+
 </resources>
