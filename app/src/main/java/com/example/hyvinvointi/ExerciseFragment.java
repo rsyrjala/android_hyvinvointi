@@ -18,6 +18,9 @@ import android.widget.TextView;
 
 import java.util.Calendar;
 
+/**
+ * Fragmentti, joka vastaa liikuntatiedon lisäämisestä.
+ */
 public class ExerciseFragment extends Fragment {
 
     private TextView tvDate;
@@ -27,16 +30,37 @@ public class ExerciseFragment extends Fragment {
     private Button buttonCancelExercise;
     private Calendar selectedDate;
 
+    /**
+     * Oletuskonstruktori
+     */
     public ExerciseFragment() {
-        // Required empty public constructor
     }
 
+    /**
+     * Luo ja palauttaa fragmentin näkymän
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return luotu näkymä
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_exercise, container, false);
     }
 
+    /**
+     * Kutsutaan kun näkymä luotu. Alustaa käyttöliittymän komponentit
+     *
+     * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -74,7 +98,7 @@ public class ExerciseFragment extends Fragment {
             float feeling = rbFeeling.getRating();
 
             if (type.isEmpty() || durationStr.isEmpty()) {
-                // Näytä virheilmoitus
+
                 return;
             }
 
@@ -102,6 +126,9 @@ public class ExerciseFragment extends Fragment {
         });
     }
 
+    /**
+     * Päivittää päivämäärätekstin valitun päivän mukaan
+     */
     private void updateDateText() {
         int day = selectedDate.get(Calendar.DAY_OF_MONTH);
         int month = selectedDate.get(Calendar.MONTH) + 1;

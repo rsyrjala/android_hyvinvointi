@@ -25,6 +25,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+/**
+ * Fragmentti unitietueen lisäämiseksi
+ */
 public class SleepFragment extends Fragment {
 
     private TextView tvDate;
@@ -34,17 +37,39 @@ public class SleepFragment extends Fragment {
 
     private Button buttonCancelSleep, buttonSaveSleep;
 
+    /**
+     * oletuskonstruktori
+     */
     public SleepFragment() {
 
     }
 
+    /**
+     * Luo fragmentin näkymän
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return luotu näkymä
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_sleep, container, false);
     }
 
+    /**
+     * Asettaa näkymän kuuntelijat ja alustaa komponentit
+     *
+     * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -59,7 +84,7 @@ public class SleepFragment extends Fragment {
 
         updateDateText();
 
-        // Kun käyttäjä klikkaa päivämäärää, avataan DatePickerDialog
+
         tvDate.setOnClickListener(v -> {
             int year = selectedDate.get(Calendar.YEAR);
             int month = selectedDate.get(Calendar.MONTH);
@@ -76,7 +101,7 @@ public class SleepFragment extends Fragment {
             datePickerDialog.show();
         });
 
-        // Peruuta-napin toiminto: Navigoi takaisin valikkoon (tai haluamaasi)
+
         buttonCancelSleep.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.menuFragment);
         });
@@ -117,6 +142,10 @@ public class SleepFragment extends Fragment {
 
     }
 
+
+    /**
+     * Päivittää päivänmäärän valitun päivänmäärän mukaan
+     */
     private void updateDateText() {
         int year = selectedDate.get(Calendar.YEAR);
         int month = selectedDate.get(Calendar.MONTH) + 1; // Kuukaudet 0-11
@@ -124,6 +153,12 @@ public class SleepFragment extends Fragment {
         String dateStr = String.format("%02d.%02d.%d", day, month, year);
         tvDate.setText(dateStr);
     }
+
+    /**
+     * Muuttaa päivänmäärämerkkijonon millisekunneiksi
+     * @param dateStr päivänmäärä muodossa dd.mm.yyyy
+     * @return päivänmäärä millisekunteina
+     */
     private long convertDateStringToMillis(String dateStr) {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());

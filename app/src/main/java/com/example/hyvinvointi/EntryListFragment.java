@@ -17,6 +17,10 @@ import android.widget.TextView;
 import java.util.Calendar;
 import java.util.List;
 
+/**
+ * Fragmentti, joka näyttää käyttäjän tämän viikon merkinnät.
+ * Näyttää myös yhteenvedon: harjoitusten kokonaiskesto, keskimääräinen fiilis, unen kesto ja laatu.
+ */
 public class EntryListFragment extends Fragment {
 
     private RecyclerView recyclerView;
@@ -24,14 +28,37 @@ public class EntryListFragment extends Fragment {
     private TextView tvTotalDuration, tvAverageFeeling, tvAverageSleepDuration, tvAverageSleepQuality;
     private ExerciseViewModel viewModel;
 
+    /**
+     * Oletuskonstruktori
+     */
     public EntryListFragment() {}
 
+    /**
+     * Luo fragmentin ulkoasun
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate
+     * any views in the fragment,
+     * @param container If non-null, this is the parent view that the fragment's
+     * UI should be attached to.  The fragment should not add the view itself,
+     * but this can be used to generate the LayoutParams of the view.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     *
+     * @return
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_entry_list, container, false);
     }
 
+    /**
+     * Kutsutaan kun näkymä on luotu. Alustetaan komponentit ja asetetaan tarkkailijat
+     *
+     * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed
+     * from a previous saved state as given here.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         recyclerView = view.findViewById(R.id.recyclerEntries);
@@ -99,6 +126,10 @@ public class EntryListFragment extends Fragment {
         });
     }
 
+    /**
+     * Palautaa kuluvan viikon alun
+     * @return viikon alku
+     */
     private long getStartOfWeekMillis() {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.DAY_OF_WEEK, cal.getFirstDayOfWeek());
@@ -109,6 +140,10 @@ public class EntryListFragment extends Fragment {
         return cal.getTimeInMillis();
     }
 
+    /**
+     * Palauttaa kuluvan viikon lopun
+     * @return viikon loppu
+     */
     private long getEndOfWeekMillis() {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.DAY_OF_WEEK, cal.getFirstDayOfWeek());

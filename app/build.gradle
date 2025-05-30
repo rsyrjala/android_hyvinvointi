@@ -26,7 +26,27 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    }
+afterEvaluate {
+    task javadoc(type: Javadoc) {
+        source = android.sourceSets.main.java.srcDirs
+
+        classpath += files(android.bootClasspath)
+
+        destinationDir = file("$buildDir/customJavadoc")
+
+        options.addStringOption('Xdoclint:none', '-quiet')
+        options.encoding = 'UTF-8'
+        failOnError = false
+    }
 }
+
+
+
+
+
+
+
 
 dependencies {
 
